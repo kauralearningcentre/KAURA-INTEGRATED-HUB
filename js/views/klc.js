@@ -3,11 +3,9 @@ import {
     isValidRealClass,
     getClassCategory,
     getGradeLevel,
-    getClassName,
     isStatusPresent,
     isStatusSick,
     getUniqueStudents,
-    getUniqueLearningModules,
     calculateGradeLevelMetrics,
     calculatePerSessionMetrics
 } from '../utils/helpers.js';
@@ -127,43 +125,6 @@ export function mountKlcViews() {
         </div>
     `;
 
-    document.getElementById('view-klc-insights').innerHTML = `
-        <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 p-6 sm:p-8 space-y-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                <div>
-                    <span class="bg-sky-100 text-sky-800 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border border-sky-200 inline-block mb-1.5">Curriculum Insights & Evaluation 2026/2027</span>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900">Kaura Learning Centre Pedagogical Insights</h2>
-                </div>
-                <span id="insightsOverallBadge" class="bg-emerald-50 text-emerald-700 font-extrabold text-xs px-3.5 py-2 rounded-xl border border-emerald-200 flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Active Grade Levels Avg: —
-                </span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-sky-50/70 p-5 rounded-2xl border border-sky-100"><h3 class="font-black text-slate-900 text-sm">Contextual English Study</h3><p class="text-xs text-slate-600 mt-1">Outdoor field walks around Kaura help students absorb natural flora and fauna vocabulary instantly.</p></div>
-                <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-100"><h3 class="font-black text-slate-900 text-sm">Financial Numeracy & Excel</h3><p class="text-xs text-slate-600 mt-1">Rp 10M Dream Room Budgeting project connects math logic with spreadsheet and cashier simulations.</p></div>
-                <div class="bg-emerald-50/70 p-5 rounded-2xl border border-emerald-100"><h3 class="font-black text-slate-900 text-sm">Kaura Festival Collaboration</h3><p class="text-xs text-slate-600 mt-1">Cross-grade brainstorming where students craft English narratives and digital PPT presentations.</p></div>
-            </div>
-        </div>
-    `;
-
-    document.getElementById('view-klc-materi').innerHTML = `
-        <div class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-5 sm:p-7 space-y-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                <div><span class="bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md border border-amber-200 inline-block mb-1">Repository</span><h2 class="text-xl font-bold text-slate-900">Learning Modules & Resources</h2></div>
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <select id="materiFilterClass" onchange="window.renderMateriGrid()" class="touch-btn border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white"><option value="">All Classes</option></select>
-                    <input type="text" id="materiSearchInput" onkeyup="window.renderMateriGrid()" placeholder="Search topic or link..." class="touch-btn border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium">
-                </div>
-            </div>
-            <div class="grid grid-cols-3 gap-3 text-center">
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50"><p class="text-[11px] font-extrabold text-slate-400 uppercase">Total Modules</p><h3 id="statTotalUniqueModules" class="text-lg font-bold text-slate-900">0</h3></div>
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50"><p class="text-[11px] font-extrabold text-slate-400 uppercase">English</p><h3 id="statEngModules" class="text-lg font-bold text-sky-700">0</h3></div>
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50"><p class="text-[11px] font-extrabold text-slate-400 uppercase">Computer</p><h3 id="statCompModules" class="text-lg font-bold text-emerald-700">0</h3></div>
-            </div>
-            <div id="materiGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-    `;
-
     document.getElementById('view-klc-siswa').innerHTML = `
         <div class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-5 sm:p-7 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -256,7 +217,7 @@ export function bindKlcState(state) {
 
 export function populateClassSelects() {
     if (!appState) return;
-    const selectIds = ['summaryFilterClass', 'materiFilterClass', 'filterStudentKelas', 'filterLogKelas', 'reportClassSelect'];
+    const selectIds = ['summaryFilterClass', 'filterStudentKelas', 'filterLogKelas', 'reportClassSelect'];
     const validClasses = (appState.klcClasses || []).filter(c => isValidRealClass(c.id));
 
     selectIds.forEach(elId => {
@@ -412,29 +373,6 @@ function renderMatrixGrid(filteredLogs, studentRows) {
     container.innerHTML = `${html}</tbody></table>`;
 }
 
-export function renderMateriGrid() {
-    const container = document.getElementById('materiGridContainer');
-    if (!container || !appState) return;
-    const clsFilter = (document.getElementById('materiFilterClass')?.value || '').trim().toUpperCase();
-    const search = (document.getElementById('materiSearchInput')?.value || '').trim().toLowerCase();
-    const allMods = getUniqueLearningModules(appState.manualModules, appState.logs, appState.klcClasses);
-    let eng = 0, comp = 0;
-    allMods.forEach(m => getClassCategory(m.classId, m.className) === 'Computer' ? comp++ : eng++);
-    document.getElementById('statTotalUniqueModules').innerText = allMods.length;
-    document.getElementById('statEngModules').innerText = eng;
-    document.getElementById('statCompModules').innerText = comp;
-    const filtered = allMods.filter(m => (!clsFilter || String(m.classId).toUpperCase() === clsFilter) && (!search || `${m.topic} ${m.className} ${m.url}`.toLowerCase().includes(search)));
-    container.innerHTML = filtered.length === 0
-        ? `<div class="col-span-full p-8 text-center text-slate-400 text-xs font-semibold border border-dashed rounded-2xl">No learning modules found.</div>`
-        : filtered.map(m => {
-            const isComp = getClassCategory(m.classId, m.className) === 'Computer';
-            return `<div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-3">
-                <div class="space-y-2"><div class="flex justify-between gap-2"><span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isComp ? 'bg-purple-100 text-purple-800' : 'bg-sky-100 text-sky-800'}">${m.className || 'General'}</span><span class="text-[11px] font-mono text-slate-400">${m.date}</span></div><h4 class="font-extrabold text-slate-900 text-sm">${m.topic}</h4></div>
-                <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-kaura-800 text-white text-xs font-bold text-center transition">Open Resource</a>
-            </div>`;
-        }).join('');
-}
-
 export function renderStudentTable() {
     const tbody = document.getElementById('masterStudentTableBody');
     if (!tbody || !appState) return;
@@ -558,7 +496,6 @@ export function attachKlcWindowHandlers() {
         a.click();
         showToast('CSV exported successfully', 'success');
     };
-    window.renderMateriGrid = renderMateriGrid;
     window.renderStudentTable = renderStudentTable;
     window.renderLogTable = renderLogTable;
     window.renderReportData = renderReportData;
