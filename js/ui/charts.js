@@ -113,6 +113,7 @@ export function renderExecMonthlyChart(state) {
     const engData = new Array(12).fill(null);
     const compData = new Array(12).fill(null);
     const agriSavingsData = new Array(12).fill(0);
+    const studentCountData = new Array(12).fill(0);
 
     // 1. Data Semester 1 (Jan–Jun, index 0–5)
     s1MonthNames.forEach((name, idx) => {
@@ -120,6 +121,7 @@ export function renderExecMonthlyChart(state) {
         if (rep) {
             engData[idx] = rep.enAttendance;
             compData[idx] = rep.comAttendance;
+            studentCountData[idx] = rep.studentsCount || 0;
         }
     });
     // Total kumulatif Semester 1 diletakkan di Juni (index 5)
@@ -128,7 +130,8 @@ export function renderExecMonthlyChart(state) {
     // 2. Data Live KLC per bulan (Jul–Des, index 6–11)
     const liveKlcBuckets = Array.from({ length: 12 }, () => ({
         engPres: 0, engTot: 0,
-        compPres: 0, compTot: 0
+        compPres: 0, compTot: 0,
+        students: new Set()
     }));
 
     (state.logs || []).forEach(l => {
@@ -138,6 +141,10 @@ export function renderExecMonthlyChart(state) {
         if (!match) return;
         const mIdx = parseInt(match[1], 10) - 1;
         if (mIdx < 0 || mIdx > 11) return;
+
+        // Kumpulkan siswa unik yang belajar di bulan tersebut
+        const stuKey = String(l.idSiswa || l.namaSiswa || '').trim().toUpperCase();
+        if (stuKey) liveKlcBuckets[mIdx].students.add(stuKey);
 
         const isPres = isStatusPresent(l.status);
         const cat = getClassCategory(l.kodeKelas, l.namaKelas);
@@ -154,6 +161,7 @@ export function renderExecMonthlyChart(state) {
         const b = liveKlcBuckets[i];
         if (b.engTot > 0) engData[i] = round1((b.engPres / b.engTot) * 100);
         if (b.compTot > 0) compData[i] = round1((b.compPres / b.compTot) * 100);
+        if (b.students.size > 0) studentCountData[i] = b.students.size;
     }
 
     // 3. Data Live Agri Cost Savings per bulan (Jul–Des, index 6–11)
@@ -216,6 +224,12 @@ export function renderExecMonthlyChart(state) {
                 legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 'bold', size: 11 } } },
                 tooltip: {
                     callbacks: {
+                        afterBody: items => {
+                            if (!items || !items.length) return '';
+                            const idx = items[0].dataIndex;
+                            const count = studentCountData[idx] || 0;
+                            return `\n👥 Active Students: ${count} students`;
+                        },
                         label: ctx => {
                             if (ctx.dataset.yAxisID === 'y1') {
                                 return `${ctx.dataset.label}: Rp ${Number(ctx.raw || 0).toLocaleString('id-ID')}`;
