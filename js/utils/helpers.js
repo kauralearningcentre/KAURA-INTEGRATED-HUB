@@ -106,6 +106,25 @@ export function getUniqueStudents(students, logs) {
     return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+export function getCombinedUniqueActiveStudentCount(liveStudents, liveLogs, s1ActiveNames = []) {
+    const uniqueNames = new Set();
+
+    // 1. Masukkan semua nama aktif dari Archive Semester 1
+    (s1ActiveNames || []).forEach(name => {
+        const clean = String(name || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        if (clean) uniqueNames.add(clean);
+    });
+
+    // 2. Masukkan semua nama dari Live Students & Live Logs
+    const liveList = getUniqueStudents(liveStudents, liveLogs);
+    liveList.forEach(s => {
+        const clean = String(s.name || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        if (clean) uniqueNames.add(clean);
+    });
+
+    return uniqueNames.size;
+}
+
 export function getUniqueLearningModules(manualModules, logs, klcClasses) {
     const map = new Map();
     (manualModules || []).forEach(m => {
