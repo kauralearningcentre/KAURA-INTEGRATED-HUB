@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kaura Unified Performance & Operational Hub</title>
+    <title>Kaura Learning Centre - Community Liaison Report</title>
 
     <!-- Custom Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23064e3b'/%3E%3Ctext x='50' y='68' font-size='55' font-family='Arial, sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
@@ -86,12 +86,6 @@
                 <button id="drawer-btn-klc-summary" onclick="window.switchTab('klc-summary')" class="drawer-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer text-left">
                     <i class="fa-solid fa-chart-pie text-sky-400 w-5 text-center text-sm"></i><span>Attendance Summary</span>
                 </button>
-                <button id="drawer-btn-klc-insights" onclick="window.switchTab('klc-insights')" class="drawer-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer text-left">
-                    <i class="fa-solid fa-lightbulb text-yellow-400 w-5 text-center text-sm"></i><span>Insights &amp; Curriculum</span>
-                </button>
-                <button id="drawer-btn-klc-materi" onclick="window.switchTab('klc-materi')" class="drawer-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer text-left">
-                    <i class="fa-solid fa-book-bookmark text-amber-400 w-5 text-center text-sm"></i><span>Learning Modules</span>
-                </button>
                 <button id="drawer-btn-klc-siswa" onclick="window.switchTab('klc-siswa')" class="drawer-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer text-left">
                     <i class="fa-solid fa-users text-indigo-400 w-5 text-center text-sm"></i><span>Student Directory</span>
                 </button>
@@ -123,7 +117,7 @@
                 </button>
             </div>
 
-            <!-- SEMESTER 1 ARCHIVE & STUDENT GAMES (FROM FILE 1) -->
+            <!-- SEMESTER 1 ARCHIVE & STUDENT GAMES -->
             <div class="space-y-1.5">
                 <div class="flex items-center justify-between px-3">
                     <span class="text-[10px] uppercase font-extrabold tracking-wider text-indigo-400/90">Semester 1 Archive</span>
@@ -136,7 +130,7 @@
                     <i class="fa-solid fa-gamepad text-rose-400 w-5 text-center text-sm"></i><span>Student Games Portfolio</span>
                 </button>
                 <button id="drawer-btn-s1-agri" onclick="window.switchTab('s1-agri')" class="drawer-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer text-left">
-                    <i class="fa-solid fa-wheat-awn text-teal-400 w-5 text-center text-sm"></i><span>April Harvest &amp; Valuation</span>
+                    <i class="fa-solid fa-wheat-awn text-teal-400 w-5 text-center text-sm"></i><span>April Harvest & Valuation</span>
                 </button>
             </div>
         </div>
@@ -165,7 +159,7 @@
                                 <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-tight">KAURA INTEGRATED HUB</h1>
                                 <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider hidden sm:inline-block">Unified View</span>
                             </div>
-                            <p class="text-[11px] text-emerald-200/90 font-medium truncate max-w-[200px] sm:max-w-none">KLC, Smart Agri Monitor &amp; Semester 1 Archive</p>
+                            <p class="text-[11px] text-emerald-200/90 font-medium truncate max-w-[200px] sm:max-w-none">KLC, Smart Agri Monitor & Semester 1 Archive</p>
                         </div>
                     </div>
                 </div>
@@ -197,8 +191,6 @@
 
         <!-- KLC Live Views -->
         <section id="view-klc-summary" class="tab-content space-y-5"></section>
-        <section id="view-klc-insights" class="tab-content space-y-6"></section>
-        <section id="view-klc-materi" class="tab-content space-y-5"></section>
         <section id="view-klc-siswa" class="tab-content space-y-5"></section>
         <section id="view-klc-kelas" class="tab-content space-y-5"></section>
         <section id="view-klc-log" class="tab-content space-y-5"></section>
@@ -209,7 +201,7 @@
         <section id="view-agri-yield" class="tab-content space-y-6"></section>
         <section id="view-agri-master" class="tab-content space-y-6"></section>
 
-        <!-- Semester 1 Archive Views (from File 1) -->
+        <!-- Semester 1 Archive Views -->
         <section id="view-s1-overview" class="tab-content space-y-6"></section>
         <section id="view-s1-games" class="tab-content space-y-6"></section>
         <section id="view-s1-agri" class="tab-content space-y-6"></section>
@@ -220,7 +212,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2">
                 <span class="font-bold text-white uppercase tracking-wider">DISCOVA</span>
-                <span>&copy; 2026 Kaura Community Initiative. All rights reserved.</span>
+                <span>© 2026 Kaura Community Initiative. All rights reserved.</span>
             </div>
             <div class="flex items-center gap-4">
                 <span>Location: Manggis, Karangasem, Bali</span>
@@ -252,7 +244,7 @@
                     <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-base"><i class="fa-solid fa-code"></i></div>
                     <div>
                         <h3 class="font-extrabold text-sm sm:text-base tracking-tight">Google Apps Script Backend (Code.gs)</h3>
-                        <p class="text-[11px] text-emerald-300/90 font-medium">Web App doGet(e) connector for KLC &amp; Smart Agri Google Sheets</p>
+                        <p class="text-[11px] text-emerald-300/90 font-medium">Web App doGet(e) connector for KLC & Smart Agri Google Sheets</p>
                     </div>
                 </div>
                 <button onclick="window.closeAppsScriptModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark text-sm"></i></button>
@@ -270,7 +262,7 @@
                 <pre id="apps-script-code-content" class="whitespace-pre-wrap select-all"></pre>
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
-                <span>Deploy as <strong>Web App</strong> &rarr; Execute as: <strong>Me</strong> &rarr; Access: <strong>Anyone</strong></span>
+                <span>Deploy as <strong>Web App</strong> → Execute as: <strong>Me</strong> → Access: <strong>Anyone</strong></span>
                 <button onclick="window.closeAppsScriptModal()" class="px-4 py-1.5 font-bold bg-slate-800 hover:bg-slate-900 text-white rounded-xl cursor-pointer transition">Close</button>
             </div>
         </div>
