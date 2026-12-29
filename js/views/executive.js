@@ -3,7 +3,6 @@ import {
     calculateGradeLevelMetrics,
     calculatePerSessionMetrics,
     getUniqueStudents,
-    getUniqueLearningModules,
     findPlantForYield,
     getCombinedUniqueActiveStudentCount
 } from '../utils/helpers.js';
@@ -61,7 +60,7 @@ export function mountExecutiveView() {
                         <span>Open Details</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </button>
                 </div>
-                <div class="grid grid-cols-3 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-center">
                         <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Unique Students</span>
                         <span id="exec-klc-students" class="text-lg font-black text-slate-800 mt-1 block">0</span>
@@ -69,10 +68,6 @@ export function mountExecutiveView() {
                     <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-center">
                         <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Total Sessions</span>
                         <span id="exec-klc-sessions" class="text-lg font-black text-slate-800 mt-1 block">0</span>
-                    </div>
-                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-center">
-                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Modules Recorded</span>
-                        <span id="exec-klc-modules" class="text-lg font-black text-amber-600 mt-1 block">0</span>
                     </div>
                 </div>
                 <div class="space-y-3 pt-1">
@@ -245,7 +240,6 @@ export function updateExecutiveView(state) {
     setText('exec-klc-avg-rate', formatRateOrBlank(combinedTotal, 1));
     setText('exec-klc-students', combinedStudentCount);
     setText('exec-klc-sessions', totalCombinedSessions);
-    setText('exec-klc-modules', getUniqueLearningModules(state.manualModules, state.logs, state.klcClasses).length);
     setText('exec-klc-eng-rate', formatRateOrBlank(combinedEng, 1));
     setText('exec-klc-comp-rate', formatRateOrBlank(combinedComp, 1));
 
@@ -253,11 +247,6 @@ export function updateExecutiveView(state) {
     if (engBar) engBar.style.width = `${Math.min(100, combinedEng)}%`;
     const compBar = document.getElementById('exec-klc-comp-bar');
     if (compBar) compBar.style.width = `${Math.min(100, combinedComp)}%`;
-
-    const insightsBadge = document.getElementById('insightsOverallBadge');
-    if (insightsBadge) {
-        insightsBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> Combined Avg (S1 + Live): ${formatRateOrBlank(combinedTotal, 1)}`;
-    }
 
     renderExecCharts(gradeMetrics, state.yieldLogs, state.plantsState);
     renderExecMonthlyChart(state);
