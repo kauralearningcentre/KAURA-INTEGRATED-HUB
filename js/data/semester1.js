@@ -141,9 +141,38 @@ export const semester1Reports = {
 };
 
 export const semester1Summary = {
-    totalUniqueStudents: 44,
+    totalUniqueStudents: 42,
     inactiveStudentsCount: 16,
-    activeStudentsCount: 28,
+    activeStudentsCount: 26,
+    // 26 nama siswa aktif Semester 1 (tanpa highlight kuning & tanpa baris legenda)
+    activeStudentNames: [
+        'DEWA GEDE SUKARTA',
+        'DEWA GEDE SUKRATA',
+        'I GEDE SUNARTA',
+        'I KOMANG CANDRA YOGA',
+        'I KOMANG EDI SAPUTRA',
+        'I KOMANG HENDRA ADIANTARA',
+        'I KOMANG MERTA YASA DI PUTRA',
+        'I KOMANG REZA DWI PRADNYANA',
+        'I MADE ANDREYANA',
+        'I MADE DIKA SUDARYANA',
+        'I MADE YOGA PRADANA PUTRA',
+        'I PUTU AGUS MARTINLANDIANA',
+        'I PUTU IMA CHANDRA DEVI',
+        'I PUTU YASA AGASTYA',
+        'NI KADEK AYU INDAH TIRTA YANI',
+        'NI KADEK DIAN PRADNYANDARI',
+        'NI KADEK ENJIANA AGUERA PARDEWI',
+        'NI KADEK MELIYANI',
+        'NI KOMANG AYU DEWI ADNYANI',
+        'NI KOMANG JEIMA ISHANA PARDEWI',
+        'NI KOMANG TRI RADMILA PRADNYASWARI',
+        'NI LUH APRIYANTI',
+        'NI PUTU AYU DEVI WIDYANTARI',
+        'NI PUTU SUGIANTARI',
+        'PUTU ANDHIKA YASA',
+        'PUTU NGURAH DANANJAYA'
+    ],
     totalSessions: 112,
     sessionsByClass: {
         english: {
