@@ -139,3 +139,27 @@ export const semester1Reports = {
         agriPlants: ['Ginger', 'Turmeric', 'Pumpkin', 'Chili', 'Watermelon']
     }
 };
+
+export const semester1Summary = {
+    totalUniqueStudents: 44,
+    inactiveStudentsCount: 16,
+    activeStudentsCount: 28,
+    totalSessions: 112,
+    sessionsByClass: {
+        english: {
+            sdKecil: 19,
+            sdBesar1: 18,
+            sdBesar2: 16,
+            smp: 11,
+            sma: 14,
+            total: 78
+        },
+        computer: {
+            sdBesar1: 9,
+            sdBesar2: 7,
+            sdKecilOther: 5,
+            smp: 13,
+            total: 34
+        }
+    }
+};
