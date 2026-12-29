@@ -4,7 +4,8 @@ import {
     calculatePerSessionMetrics,
     getUniqueStudents,
     getUniqueLearningModules,
-    findPlantForYield
+    findPlantForYield,
+    getCombinedUniqueActiveStudentCount
 } from '../utils/helpers.js';
 import { renderExecCharts, renderExecMonthlyChart } from '../ui/charts.js';
 import { conversionTable, semester1Reports, semester1Summary } from '../data/semester1.js';
@@ -53,7 +54,7 @@ export function mountExecutiveView() {
                         <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-graduation-cap"></i></div>
                         <div>
                             <h3 class="font-extrabold text-slate-900 text-base">Kaura Learning Centre (KLC)</h3>
-                            <p class="text-xs text-slate-500 font-medium">S1: ${semester1Summary.activeStudentsCount} Siswa Aktif (${semester1Summary.totalSessions} Sesi) + Live</p>
+                            <p class="text-xs text-slate-500 font-medium">S1: ${semester1Summary.activeStudentsCount} Siswa Aktif (${semester1Summary.totalSessions} Sesi) + Live (Deduplicated)</p>
                         </div>
                     </div>
                     <button onclick="window.switchTab('klc-summary')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs transition border border-sky-200 flex items-center gap-1 cursor-pointer">
@@ -62,7 +63,7 @@ export function mountExecutiveView() {
                 </div>
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-center">
-                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Active Students</span>
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Unique Students</span>
                         <span id="exec-klc-students" class="text-lg font-black text-slate-800 mt-1 block">0</span>
                     </div>
                     <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-center">
@@ -222,7 +223,7 @@ export function updateExecutiveView(state) {
     const agriBar = document.getElementById('exec-agri-harvest-bar');
     if (agriBar) agriBar.style.width = `${totalCrops > 0 ? Math.min(100, (harvestedCrops / totalCrops) * 100) : 0}%`;
 
-    // 2. KLC: Gabungkan Rata-rata & Total Sesi Semester 1 + Live
+    // 2. KLC: Gabungkan Rata-rata, Total Sesi, dan Siswa Unik (tanpa duplikat)
     const s1Months = Object.values(semester1Reports);
     const s1AvgEng = s1Months.reduce((a, m) => a + m.enAttendance, 0) / s1Months.length;
     const s1AvgComp = s1Months.reduce((a, m) => a + m.comAttendance, 0) / s1Months.length;
@@ -237,11 +238,12 @@ export function updateExecutiveView(state) {
     const combinedTotal = gradeMetrics.avgTotal !== null ? (s1AvgTotal + gradeMetrics.avgTotal) / 2 : s1AvgTotal;
 
     const totalCombinedSessions = semester1Summary.totalSessions + sessionMetrics.sessions.length;
-    const liveStudentsCount = getUniqueStudents(state.students, state.logs).length;
+    const combinedStudentCount = semester1Summary.activeStudentNames?.length > 0
+        ? getCombinedUniqueActiveStudentCount(state.students, state.logs, semester1Summary.activeStudentNames)
+        : Math.max(semester1Summary.activeStudentsCount, getUniqueStudents(state.students, state.logs).length);
 
     setText('exec-klc-avg-rate', formatRateOrBlank(combinedTotal, 1));
-    // Tampilkan jumlah siswa aktif Semester 1 (28) jika lebih besar atau jumlah live terbaru
-    setText('exec-klc-students', Math.max(semester1Summary.activeStudentsCount, liveStudentsCount));
+    setText('exec-klc-students', combinedStudentCount);
     setText('exec-klc-sessions', totalCombinedSessions);
     setText('exec-klc-modules', getUniqueLearningModules(state.manualModules, state.logs, state.klcClasses).length);
     setText('exec-klc-eng-rate', formatRateOrBlank(combinedEng, 1));
