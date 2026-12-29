@@ -22,7 +22,6 @@ import {
     bindKlcState,
     populateClassSelects,
     renderSummaryTable,
-    renderMateriGrid,
     renderStudentTable,
     renderClassCards,
     renderLogTable,
@@ -55,7 +54,6 @@ function renderAllViews() {
     renderYieldLogTable();
     renderMasterCropTable();
     renderSummaryTable();
-    renderMateriGrid();
     renderStudentTable();
     renderClassCards();
     renderLogTable();
